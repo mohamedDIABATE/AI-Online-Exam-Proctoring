@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light-bg);
+        }
+
+        :root {
+            --primary-blue: #1a365d;
+            --accent-blue: #4299e1;
+            --light-bg: #f8fafc;
+            --text-dark: #2d3748;
+            --text-light: #ffffff;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12);
+            --white-gray: #fff;
+        }
+
+        .sidebar {
+            width: 280px;
+            background-color: #075dbe;
+            height: 100vh;
+            position: fixed;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #e2e8f0;
+            padding-top: 30px;
+        }
+
+        .navbar-brand {
+            font-size: 1.75rem;
+            font-weight: 700;
+            padding: 0 24px;
+            margin-bottom: 40px;
+        }
+
+        .navbar-brand span:first-child {
+            color: var(--primary-blue);
+        }
+
+        .navbar-brand span:last-child {
+            color: var(--accent-blue);
+        }
+
+        .profile {
+            text-align: center;
+            margin-bottom: 32px;
+            padding: 0 20px;
+        }
+
+        .profile img {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #e2e8f0;
+            transition: transform 0.2s ease;
+        }
+
+        .profile h3 {
+            margin: 16px 0 0;
+            font-size: 1.25rem;
+            color: var(--white-gray);
+            font-weight: 600;
+        }
+
+        .menu {
+            padding: 0 16px;
+        }
+
+        .menu-item {
+            padding: 14px 20px;
+            font-size: 15px;
+            color: var(--white-gray);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            border-radius: 8px;
+            margin: 4px 0;
+            transition: all 0.2s ease;
+        }
+
+        .menu-item:hover,
+        .menu-item.active {
+            background-color: #ebf8ff;
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+
+        .menu-item .icon {
+            font-size: 1.1rem;
+            margin-right: 12px;
+            width: 24px;
+        }
+
+        .content {
+            margin-left: 280px;
+            padding: 32px 40px;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+            padding: 20px 28px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .dashboard-header h2 {
+            margin: 0;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .dashboard-header h2 i {
+            color: var(--accent-blue);
+        }
+
+        .exam-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 28px;
+        }
+
+        .exam-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border-radius: 16px;
+            padding: 32px 28px;
+            border: 2px solid #e9ecef;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .exam-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-blue) 0%, #63b3ed 100%);
+        }
+
+        .exam-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 24px rgba(66, 153, 225, 0.2);
+            border-color: var(--accent-blue);
+        }
+
+        .exam-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--accent-blue) 0%, #63b3ed 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .exam-card:hover .exam-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .exam-icon i {
+            font-size: 32px;
+            color: white;
+        }
+
+        .exam-card h3 {
+            margin: 0 0 12px;
+            font-size: 1.375rem;
+            color: var(--primary-blue);
+            font-weight: 700;
+        }
+
+        .exam-meta {
+            font-size: 14px;
+            color: #718096;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .exam-meta i {
+            color: var(--accent-blue);
+        }
+
+        .popup-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 999;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .popup-container {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: white;
+            padding: 36px;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            width: 450px;
+            text-align: center;
+            z-index: 1000;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -45%);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%);
+            }
+        }
+
+        .popup-container h3 {
+            margin: 0 0 28px;
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .popup-container h3 i {
+            color: var(--accent-blue);
+        }
+
+        .exam-input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            margin-bottom: 24px;
+            font-size: 15px;
+            transition: all 0.2s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .exam-input:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 4px rgba(66, 153, 225, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .join-button {
+            width: 100%;
+            padding: 14px;
+            color: white;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--accent-blue) 100%);
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .join-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(66, 153, 225, 0.4);
+        }
+
+        .join-button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        #rules-popup {
+            width: 580px;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .rules-content {
+            text-align: left;
+            margin-bottom: 28px;
+            color: var(--text-dark);
+            font-size: 15px;
+            line-height: 1.7;
+            background: #f8fafc;
+            padding: 24px;
+            border-radius: 12px;
+            border-left: 4px solid var(--accent-blue);
+        }
+
+        .rules-content p {
+            margin: 0 0 16px;
+        }
+
+        .rules-content ul {
+            padding-left: 24px;
+            margin: 20px 0;
+        }
+
+        .rules-content li {
+            margin-bottom: 14px;
+            position: relative;
+            padding-left: 8px;
+        }
+
+        .rules-content li::marker {
+            color: var(--accent-blue);
+            font-weight: bold;
+        }
+
+        .agree-button {
+            width: 100%;
+            padding: 14px;
+            color: white;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--accent-blue) 100%);
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .agree-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(66, 153, 225, 0.4);
+        }
+
+        .logout-warning {
+            color: #e53e3e;
+            font-size: 11px;
+            margin-left: 8px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="sidebar">
+        <div class="navbar-brand">
+            <span></span><span></span>
+        </div>
+        
+        <div class="profile">
+            <a href="{{ url_for('edit_profile') }}">
+                <img src="data:image/jpeg;base64,{{ profile_image }}" alt="Profile">
+            </a>
+            <h3>{{ fullname }}</h3>
+        </div>
+    
+        <div class="menu">
+            <a href="{{ url_for('studash') }}" class="menu-item active">
+                <span class="icon"><i class="fas fa-tachometer-alt"></i></span>Dashboard
+            </a>
+            <a href="{{ url_for('stu_result') }}" class="menu-item">
+                <span class="icon"><i class="fas fa-chart-bar"></i></span>Results
+            </a>
+            <a href="{{ url_for('change_password') }}" class="menu-item">
+                <span class="icon"><i class="fas fa-lock"></i></span>Password Change
+            </a>
+            <a href="{{ url_for('stu_complaint') }}" class="menu-item">
+                <span class="icon"><i class="fas fa-comment-dots"></i></span>Support Center
+            </a>
+            <a href="{{ url_for('logout') }}" class="menu-item">
+                <span class="icon"><i class="fas fa-sign-out-alt"></i></span>Logout
+                <span class="logout-warning">(Confirm before exiting)</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="content">
+        <div class="dashboard-header">
+            <h2><i class="fas fa-clipboard-list"></i> Active Examinations</h2>
+        </div>
+        <div class="exam-grid">
+            <div class="exam-card" id="exam-card">
+                <div class="exam-icon">
+                    <i class="fas fa-clipboard-list"></i>
+                </div>
+                <h3>Join Exam</h3>
+                <div class="exam-meta">
+                    <i class="fas fa-link"></i>
+                    <span>Click to enter exam link</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Popup overlay -->
+        <div class="popup-overlay" id="popup-overlay"></div>
+
+        <!-- Rules popup -->
+        <div class="popup-container" id="rules-popup">
+            <h3><i class="fas fa-shield-alt"></i> Exam Rules and Guidelines</h3>
+            <div class="rules-content">
+                <p><strong>Before proceeding to the exam, please read and agree to follow these rules:</strong></p>
+                <ul>
+                    <li>You must have a functioning webcam enabled throughout the exam</li>
+                    <li>Do not switch tabs or open other applications during the exam</li>
+                    <li>Any attempt to copy or use unauthorized materials will result in disqualification</li>
+                    <li>Ensure you have a stable internet connection before starting</li>
+                    <li>The exam must be completed in one session - you cannot pause and resume later</li>
+                    <li>All answers are final once submitted</li>
+                </ul>
+                <p><strong>⚠️ Rule violations may be recorded with an accompanying image. </strong></p>
+            </div>
+            <button class="agree-button" id="agree-btn">
+                <i class="fas fa-check-circle"></i> I Agree - Proceed to Exam
+            </button>
+        </div>
+
+        <!-- Link input popup -->
+        <div class="popup-container" id="popup-container">
+            <h3><i class="fas fa-keyboard"></i> Enter Exam Session</h3>
+            <input type="text" id="exam-link" class="exam-input" placeholder="Paste exam link here">
+            <button class="join-button" id="join-btn">
+                <i class="fas fa-sign-in-alt"></i> Join Examination
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const examCard = document.getElementById('exam-card');
+        const rulesPopup = document.getElementById('rules-popup');
+        const popupContainer = document.getElementById('popup-container');
+        const popupOverlay = document.getElementById('popup-overlay');
+        const agreeButton = document.getElementById('agree-btn');
+        const joinButton = document.getElementById('join-btn');
+        const examLinkInput = document.getElementById('exam-link');
+
+        examCard.addEventListener('click', () => {
+            popupContainer.style.display = 'block';
+            popupOverlay.style.display = 'block';
+        });
+
+        joinButton.addEventListener('click', () => {
+            const examLink = examLinkInput.value.trim();
+            if (examLink) {
+                joinButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Checking...';
+                joinButton.disabled = true;
+                
+                fetch('/verify_exam_link', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ exam_link: examLink })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    joinButton.innerHTML = '<i class="fas fa-sign-in-alt"></i> Join Examination';
+                    joinButton.disabled = false;
+                    
+                    if (data.valid) {
+                        popupContainer.style.display = 'none';
+                        
+                        if (data.exam_title) {
+                            document.querySelector('#rules-popup h3').innerHTML = '<i class="fas fa-shield-alt"></i> ' + data.exam_title + ' - Rules and Guidelines';
+                        }
+                        
+                        rulesPopup.style.display = 'block';
+                    } else {
+                        alert(data.message || 'Invalid exam link or the exam is not currently active.');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    joinButton.innerHTML = '<i class="fas fa-sign-in-alt"></i> Join Examination';
+                    joinButton.disabled = false;
+                    alert('An error occurred. Please try again.');
+                });
+            } else {
+                alert('Please enter a valid exam link.');
+            }
+        });
+
+        agreeButton.addEventListener('click', () => {
+            const examLink = examLinkInput.value.trim();
+            if (examLink) {
+                window.location.href = `/exam?exam_link=${encodeURIComponent(examLink)}`;
+            }
+        });
+
+        popupOverlay.addEventListener('click', () => {
+            rulesPopup.style.display = 'none';
+            popupContainer.style.display = 'none';
+            popupOverlay.style.display = 'none';
+        });
+
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                if(this.href.includes('logout')) {
+                    e.preventDefault();
+                    if(confirm('Are you sure you want to logout?')) {
+                        window.location.href = this.href;
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Monitoring Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #1a365d;
+            --secondary-blue: #075dbe;
+            --accent-blue: #4299e1;
+            --secondary-bg: #ebf8ff;
+            --dark-gray: #1f2937;
+            --medium-gray: #4b5563;
+            --light-gray: #f3f4f6;
+            --border-radius: 12px;
+            --accent-warning: #f1c40f;
+            --success-color: #27ae60;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0f7ff 0%, #e6f2ff 100%);
+            min-height: 100vh;
+            line-height: 1.6;
+            color: var(--dark-gray);
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #2d4a6d 100%);
+            padding: 0 2rem;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            height: 2.2cm;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-brand {
+            font-size: 2rem;
+            color: #ffffff;
+            letter-spacing: 1px;
+            text-decoration: none;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .navbar-brand span {
+            color: var(--accent-blue);
+        }
+
+        .navbar-brand span:first-child {
+            color: var(--secondary-blue);
+        }
+
+        .exam-title {
+            color: #ffffff;
+            font-size: 1.4rem;
+            font-weight: 500;
+            opacity: 0.95;
+            margin-left: 1rem;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .timer {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            font-family: 'Courier New', monospace;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-left: auto;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .main-container {
+            padding: 2rem;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .activity-log {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            border: 2px solid #e9ecef;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .activity-log:hover {
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .log-header {
+            margin: 0 0 1.5rem 0;
+            color: var(--primary-blue);
+            font-size: 1.4rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--light-gray);
+        }
+
+        .log-header::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: var(--secondary-blue);
+            border-radius: 2px;
+        }
+
+        .violations-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 1rem;
+        }
+
+        .violations-table th, 
+        .violations-table td {
+            padding: 1rem 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .violations-table th {
+            background: linear-gradient(135deg, var(--secondary-bg) 0%, #dbeafe 100%);
+            color: var(--primary-blue);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid var(--accent-blue);
+            position: sticky;
+            top: 2.2cm;
+            z-index: 10;
+        }
+
+        .violations-table th:first-child {
+            border-top-left-radius: var(--border-radius);
+        }
+
+        .violations-table th:last-child {
+            border-top-right-radius: var(--border-radius);
+        }
+
+        .violations-table tbody tr {
+            transition: all 0.2s ease;
+        }
+
+        .violations-table tbody tr:hover {
+            background-color: var(--secondary-bg);
+            transform: translateX(2px);
+        }
+
+        .violations-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .violations-table td {
+            color: var(--medium-gray);
+            font-size: 0.95rem;
+        }
+
+        .violations-table td:first-child {
+            font-family: 'Courier New', monospace;
+            color: var(--dark-gray);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .violations-table a {
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .violations-table a:hover {
+            background-color: var(--secondary-bg);
+            color: var(--secondary-blue);
+        }
+
+        .violations-table a::after {
+            content: '→';
+            font-size: 1.1rem;
+            transition: transform 0.2s ease;
+        }
+
+        .violations-table a:hover::after {
+            transform: translateX(3px);
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s ease;
+            font-weight: 500;
+        }
+
+        .btn-warn {
+            background: linear-gradient(135deg, var(--accent-warning) 0%, #f39c12 100%);
+            color: var(--dark-gray);
+            box-shadow: 0 2px 8px rgba(241, 196, 15, 0.3);
+        }
+
+        .btn-warn:hover {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            box-shadow: 0 4px 12px rgba(241, 196, 15, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .violation-severity-high {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        .violation-severity-medium {
+            color: #f39c12;
+        }
+
+        .violation-severity-low {
+            color: var(--success-color);
+        }
+
+        .back-arrow-container {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 50;
+        }
+
+        .back-arrow {
+            display: inline-flex;
+            align-items: center;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary-blue);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            background: #ffffff;
+            padding: 0.8rem 1.2rem;
+            border-radius: 50px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            border: 2px solid #e9ecef;
+        }
+
+        .back-arrow i {
+            margin-right: 8px;
+            font-size: 18px;
+            transition: transform 0.3s ease;
+        }
+
+        .back-arrow:hover {
+            color: var(--secondary-blue);
+            box-shadow: 0 6px 20px rgba(7, 93, 190, 0.2);
+            transform: translateY(-2px);
+            border-color: var(--accent-blue);
+        }
+
+        .back-arrow:hover i {
+            transform: translateX(-3px);
+        }
+
+        .no-violations-message {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--medium-gray);
+            font-size: 1rem;
+        }
+
+        .no-violations-message i {
+            font-size: 3rem;
+            color: var(--accent-blue);
+            margin-bottom: 1rem;
+            display: block;
+            opacity: 0.5;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 0 1rem;
+                flex-wrap: wrap;
+                height: auto;
+                min-height: 2.2cm;
+            }
+
+            .exam-title {
+                font-size: 1.1rem;
+                margin-left: 0;
+                width: 100%;
+                text-align: center;
+                margin-top: 0.5rem;
+            }
+
+            .main-container {
+                padding: 1rem;
+            }
+
+            .activity-log {
+                padding: 1rem;
+                border-radius: 12px;
+            }
+
+            .violations-table {
+                font-size: 0.85rem;
+            }
+
+            .violations-table th,
+            .violations-table td {
+                padding: 0.6rem 0.4rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="#" class="navbar-brand">
+            <span></span><span></span>
+        </a>
+        <div class="exam-title">{{ exam_title }}</div>
+    </nav>
+
+    <main class="main-container">
+        <section class="activity-log">
+            <h3 class="log-header">Violations Log</h3>
+            <table class="violations-table">
+                <thead>
+                    <tr>
+                        <th>Timestamp</th>
+                        <th>Student Name</th>
+                        <th>Email</th>
+                        <th>Violation Details</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="violations-table-body">
+                    {% if violations %}
+                        {% set unique_users = {} %}
+                        {% for violation in violations %}
+                            {% if violation.user_id not in unique_users %}
+                                <tr>
+                                    <td>{{ violation.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                                    <td>{{ violation.student_name }}</td>
+                                    <td>{{ violation.email }}</td>
+                                    <td>
+                                        {% set user_violations = violations|selectattr('user_id', 'equalto', violation.user_id)|list %}
+                                        {{ user_violations|length }} unique violation(s)
+                                    </td>
+                                    <td>
+                                        <a href="{{ url_for('view_violations', user_id=violation.user_id, exam_id=exam_id) }}">
+                                            View Details
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% set _ = unique_users.update({violation.user_id: true}) %}
+                            {% endif %}
+                        {% endfor %}
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="no-violations-message">
+                            <i class="fas fa-check-circle"></i>
+                            No violations recorded for this exam
+                        </td>
+                    </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <!-- <div class="back-arrow-container">
+        <a href="/teacher/trdash" class="back-arrow">
+            <i class="fas fa-arrow-left"></i>
+            Back
+        </a>
+    </div> -->
+
+    <script>
+        // If this monitor page is embedded (opened inside an iframe),
+        // make the back arrow close the iframe view instead of navigating.
+        (function() {
+            try {
+                const isEmbedded = window.top !== window.self;
+                const back = document.querySelector('.back-arrow');
+                if (!back) return;
+                if (isEmbedded && window.parent && typeof window.parent.closeMonitor === 'function') {
+                    back.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        window.parent.closeMonitor();
+                    });
+                }
+            } catch (_) {
+                // In case of cross-origin or other access issues, do nothing and fall back to default link
+            }
+        })();
+    </script>
+</body>
+
+</html>

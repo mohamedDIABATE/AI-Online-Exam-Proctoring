@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalize Examination - {{ exam_title }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #1a365d;
+            --secondary-blue: #075dbe;
+            --accent-blue: #4299e1;
+            --secondary-bg: #ebf8ff;
+            --dark-gray: #1f2937;
+            --medium-gray: #4b5563;
+            --light-gray: #f3f4f6;
+            --border-radius: 12px;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0f7ff 0%, #e6f2ff 100%);
+            line-height: 1.6;
+            color: var(--dark-gray);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 80px auto 40px;
+            background: #ffffff;
+            padding: 45px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            border: 2px solid #e9ecef;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 20px;
+            left: 40px;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #333;
+            display: flex;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .navbar-brand {
+            font-size: 2rem;
+            color: #333;
+            letter-spacing: 1px;
+            text-decoration: none;
+        }
+
+        .navbar-brand span:first-child {
+            color: var(--primary-blue);
+        }
+
+        .navbar-brand span:last-child {
+            color: var(--accent-blue);
+        }
+
+        h2 {
+            color: var(--primary-blue);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 1.25rem;
+            font-size: 2rem;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        h2 i {
+            color: var(--accent-blue);
+        }
+
+        .exam-info {
+            background: linear-gradient(135deg, var(--secondary-bg) 0%, #e6f2ff 100%);
+            padding: 24px;
+            border-radius: var(--border-radius);
+            margin: 2rem 0;
+            border-left: 4px solid var(--accent-blue);
+            border: 2px solid #bee3f8;
+        }
+
+        .exam-info-title {
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 16px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .exam-info-title i {
+            color: var(--accent-blue);
+        }
+
+        .exam-info p {
+            margin: 12px 0;
+            color: var(--dark-gray);
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.95rem;
+        }
+
+        .exam-info p i {
+            color: var(--accent-blue);
+            margin-top: 4px;
+            flex-shrink: 0;
+        }
+
+        .exam-info strong {
+            min-width: 140px;
+            display: inline-block;
+            color: var(--primary-blue);
+        }
+
+        .question-block {
+            padding: 24px;
+            margin: 1.5rem 0;
+            background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+            border-radius: var(--border-radius);
+            border: 2px solid #e9ecef;
+            transition: all 0.2s ease;
+        }
+
+        .question-block:hover {
+            border-color: var(--accent-blue);
+            box-shadow: 0 4px 12px rgba(66, 153, 225, 0.15);
+        }
+
+        .question-number {
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 14px;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .question-number::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: var(--accent-blue);
+            border-radius: 2px;
+        }
+
+        .question-block p {
+            line-height: 1.7;
+            color: var(--dark-gray);
+            margin-bottom: 16px;
+        }
+
+        .question-image {
+            max-width: 100%;
+            height: auto;
+            margin: 1rem 0;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border: 2px solid #e2e8f0;
+        }
+
+        .options {
+            margin-top: 16px;
+            padding: 16px;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-blue);
+        }
+
+        .options strong {
+            color: var(--primary-blue);
+            display: block;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .options ul {
+            margin: 0;
+            padding-left: 24px;
+        }
+
+        .options li {
+            margin: 8px 0;
+            color: var(--medium-gray);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            color: white;
+            border: none;
+            padding: 16px 36px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            float: right;
+            margin-top: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(7, 93, 190, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(7, 93, 190, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 80px 10px 20px;
+                padding: 30px 20px;
+            }
+            
+            .navbar {
+                left: 20px;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .submit-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .exam-info strong {
+                min-width: auto;
+                display: block;
+                margin-bottom: 4px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="#" class="navbar-brand">
+            <span></span><span></span>
+        </a>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <h2><i class="fas fa-clipboard-check"></i> Finalize Examination: {{ exam_title }}</h2>
+        
+        <!-- Exam Details -->
+        <div class="exam-info">
+            <div class="exam-info-title">
+                <i class="fas fa-info-circle"></i>
+                Examination Details
+            </div>
+            <p><i class="fas fa-hourglass-half"></i><strong>Duration:</strong> {{ exam_duration }} minutes</p>
+            <p><i class="fas fa-list-check"></i><strong>Rules & Guidelines:</strong> {{ exam_rules }}</p>
+            <p><i class="fas fa-calendar-alt"></i><strong>Scheduled Date:</strong> {{ exam_date }}</p>
+            <p><i class="fas fa-clock"></i><strong>Start Time:</strong> {{ exam_time }}</p>
+        </div>
+
+        <!-- Questions List -->
+        {% for question in questions %}
+        <div class="question-block">
+            <div class="question-number">Question {{ loop.index }} ({{ question.marks }} marks)</div>
+            <p>{{ question.question_text }}</p>
+            {% if question.question_image %}
+            <img src="data:image/jpeg;base64,{{ question.question_image }}" class="question-image" alt="Question Visual">
+            {% endif %}
+            {% if question.options %}
+            <div class="options">
+                <strong><i class="fas fa-list"></i> Options:</strong>
+                <ul>
+                    {% for option in question.options.split('\n') %}
+                        {% if option.strip() %}
+                        <li>{{ option.replace('•', '').strip() }}</li>
+                        {% endif %}
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+
+        <!-- Action Button -->
+        <button id="submitBtn" class="submit-btn">
+            <i class="fas fa-check-circle"></i>
+            Finalize & Publish Exam
+        </button>
+    </div>
+
+    <script>
+        document.getElementById('submitBtn').addEventListener('click', function() {
+            window.location.href = "{{ url_for('exam_link', unique_id=exam_link) }}";
+        });
+    </script>
+</body>
+</html>

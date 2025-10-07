@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0f7ff 0%, #e6f2ff 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+        }
+
+        .navbar {
+            position: absolute;
+            top: 30px;
+            left: 90px;
+            z-index: 10;
+        }
+
+        .navbar-brand {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-left: -1cm;
+            transition: transform 0.3s ease;
+        }
+
+        .navbar-brand:hover {
+            transform: scale(1.05);
+        }
+
+        .navbar-brand span:first-child {
+            color: #0c447b;
+        }
+
+        .navbar-brand span:last-child {
+            color: #4a90e2;
+        }
+
+        .signup-container {
+            background-color: #ffffff;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            border-radius: 16px;
+            padding: 40px;
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            border: 2px solid #e9ecef;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .signup-container h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a365d;
+            margin-bottom: 8px;
+        }
+
+        .signup-container .subtitle {
+            font-size: 14px;
+            color: #4b5563;
+            margin-bottom: 30px;
+        }
+
+        .signup-container form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group {
+            position: relative;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .signup-container label {
+            font-size: 13px;
+            font-weight: 500;
+            color: #1f2937;
+            text-align: left;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .signup-container input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+            background-color: #ffffff;
+        }
+
+        .signup-container input:focus {
+            outline: none;
+            border-color: #4a90e2;
+            box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+            background-color: #f9fafb;
+        }
+
+        .signup-container input:hover:not(:focus) {
+            border-color: #cbd5e1;
+        }
+
+        .signup-container input[type="file"] {
+            padding: 10px 12px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .signup-container input[type="file"]::file-selector-button {
+            padding: 6px 12px;
+            background-color: #ebf8ff;
+            color: #075dbe;
+            border: 1px solid #4a90e2;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 13px;
+            margin-right: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .signup-container input[type="file"]::file-selector-button:hover {
+            background-color: #dbeafe;
+            border-color: #075dbe;
+        }
+
+        .signup-container button {
+            width: 100%;
+            padding: 13px 16px;
+            background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
+        }
+
+        .signup-container button:hover {
+            background: linear-gradient(135deg, #357abd 0%, #2d5a99 100%);
+            box-shadow: 0 6px 16px rgba(74, 144, 226, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .signup-container button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 8px rgba(74, 144, 226, 0.3);
+        }
+
+        .signup-container .login-link {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #4b5563;
+        }
+
+        .signup-container .login-link a {
+            color: #4a90e2;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .signup-container .login-link a:hover {
+            color: #357abd;
+            text-decoration: underline;
+        }
+
+        .alert {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            animation: slideDown 0.3s ease;
+            border: 1px solid;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .alert-success {
+            background-color: #d1fae5;
+            color: #065f46;
+            border-color: #10b981;
+        }
+
+        .alert-danger {
+            background-color: #fee2e2;
+            color: #991b1b;
+            border-color: #ef4444;
+        }
+
+        .alert-warning {
+            background-color: #fef3c7;
+            color: #92400e;
+            border-color: #f59e0b;
+        }
+
+        .alert-info {
+            background-color: #dbeafe;
+            color: #1e3a8a;
+            border-color: #3b82f6;
+        }
+
+        .file-upload-wrapper {
+            position: relative;
+        }
+
+        .file-upload-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #4b5563;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                left: 20px;
+                top: 20px;
+            }
+
+            .navbar-brand {
+                font-size: 1.5rem;
+                margin-left: 0;
+            }
+
+            .signup-container {
+                padding: 30px 25px;
+                margin-top: 80px;
+            }
+
+            .signup-container h1 {
+                font-size: 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .signup-container {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="navbar">
+        <div class="navbar-brand">
+            <span></span><span></span>
+        </div>
+    </div>
+    <div class="signup-container">
+        <h1>Create Account</h1>
+        <p class="subtitle">Join us to get started with your journey</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('teacher_signup') }}" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="fullname">Full Name</label>
+                <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="example@gmail.com" required 
+                       pattern="[a-zA-Z0-9._%+-]+@gmail\.com$" 
+                       title="Please enter a valid @gmail.com address">
+            </div>
+
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="Choose a username" required 
+                       minlength="3" title="Username must be at least 3 characters">
+            </div>
+
+            <div class="form-group">
+                <label for="contact">Contact Number</label>
+                <input type="tel" id="contact" name="contact" placeholder="Enter 10-digit number" required 
+                       pattern="[0-9]{10}" title="Enter a valid 10-digit contact number.">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Create a password" required 
+                       minlength="5" title="Password must be at least 5 characters">
+            </div>
+
+            <div class="form-group">
+                <label for="confirm_password">Confirm Password</label>
+                <input type="password" id="confirm_password" name="confirm_password" placeholder="Re-enter password" required
+                       minlength="5" title="Password must be at least 5 characters">
+            </div>
+
+            <div class="form-group file-upload-wrapper">
+                <label for="profile_pic" class="file-upload-label">Profile Picture</label>
+                <input type="file" id="profile_pic" name="profile_pic" accept="image/*" required>
+            </div>
+
+            <button type="submit">Sign Up</button>
+        </form>
+
+        <div class="login-link">
+            Already have an account? <a href="/teacher/login">Log In</a>
+        </div>
+    </div>
+
+    <script>
+        // Auto-hide flash messages after 3 seconds with fade out
+        setTimeout(function() {
+            let alerts = document.querySelectorAll(".alert");
+            alerts.forEach(alert => {
+                alert.style.transition = "opacity 0.5s ease, transform 0.5s ease";
+                alert.style.opacity = "0";
+                alert.style.transform = "translateY(-10px)";
+                setTimeout(() => alert.style.display = "none", 500);
+            });
+        }, 3000);
+
+        // Add input validation feedback
+        const inputs = document.querySelectorAll('input:not([type="file"])');
+        inputs.forEach(input => {
+            input.addEventListener('blur', function() {
+                if (this.value && !this.checkValidity()) {
+                    this.style.borderColor = '#ef4444';
+                } else if (this.value && this.checkValidity()) {
+                    this.style.borderColor = '#10b981';
+                }
+            });
+
+            input.addEventListener('input', function() {
+                if (this.style.borderColor === '#ef4444' || this.style.borderColor === 'rgb(239, 68, 68)') {
+                    if (this.checkValidity()) {
+                        this.style.borderColor = '#10b981';
+                    }
+                }
+            });
+        });
+
+        // Password confirmation match validation
+        const password = document.getElementById('password');
+        const confirmPassword = document.getElementById('confirm_password');
+
+        confirmPassword.addEventListener('input', function() {
+            if (this.value !== password.value) {
+                this.setCustomValidity('Passwords do not match');
+                this.style.borderColor = '#ef4444';
+            } else {
+                this.setCustomValidity('');
+                this.style.borderColor = '#10b981';
+            }
+        });
+
+        password.addEventListener('input', function() {
+            if (confirmPassword.value && confirmPassword.value !== this.value) {
+                confirmPassword.style.borderColor = '#ef4444';
+            } else if (confirmPassword.value && confirmPassword.value === this.value) {
+                confirmPassword.setCustomValidity('');
+                confirmPassword.style.borderColor = '#10b981';
+            }
+        });
+    </script>
+</body>
+
+</html>

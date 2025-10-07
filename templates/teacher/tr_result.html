@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #1a365d;
+            --accent-blue: #4299e1;
+            --light-bg: #f8fafc;
+            --text-dark: #2d3748;
+            --text-light: #718096;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light-bg);
+        }
+
+        .sidebar {
+            width: 280px;
+            background-color: #075dbe;
+            height: 100vh;
+            position: fixed;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #e2e8f0;
+            padding-top: 30px;
+        }
+
+        .navbar-brand {
+            font-size: 1.75rem;
+            font-weight: 700;
+            padding: 0 24px;
+            margin-bottom: 40px;
+        }
+
+        .navbar-brand span:first-child {
+            color: var(--primary-blue);
+        }
+
+        .navbar-brand span:last-child {
+            color: var(--accent-blue);
+        }
+
+        .profile {
+            text-align: center;
+            margin-bottom: 32px;
+            padding: 0 20px;
+        }
+
+        .profile img {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #e2e8f0;
+            transition: transform 0.2s ease;
+        }
+
+        .profile h3 {
+            margin: 16px 0 0;
+            font-size: 1.25rem;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .menu {
+            padding: 0 16px;
+        }
+
+        .menu-item {
+            padding: 14px 20px;
+            font-size: 15px;
+            color: #ffffff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            border-radius: 8px;
+            margin: 4px 0;
+            transition: all 0.2s ease;
+        }
+
+        .menu-item:hover,
+        .menu-item.active {
+            background-color: #ebf8ff;
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+
+        .menu-item .icon {
+            font-size: 1.1rem;
+            margin-right: 12px;
+            width: 24px;
+        }
+
+        .content {
+            margin-left: 280px;
+            padding: 32px 40px;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+            padding: 20px 28px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            position: relative;
+        }
+
+        .navbar h2 {
+            margin: 0;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            letter-spacing: -0.5px;
+        }
+
+        .search-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-icon {
+            font-size: 20px;
+            color: var(--text-dark);
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .search-icon:hover {
+            background-color: #f7fafc;
+            color: var(--accent-blue);
+        }
+
+        .search-field {
+            position: absolute;
+            right: 50px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: none;
+            flex-direction: row;
+            align-items: center;
+            background-color: white;
+            border: 2px solid var(--accent-blue);
+            border-radius: 24px;
+            padding: 8px 18px;
+            box-shadow: 0 4px 12px rgba(66, 153, 225, 0.2);
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50%) translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(-50%) translateX(0);
+            }
+        }
+
+        .search-field input {
+            border: none;
+            outline: none;
+            padding: 6px 10px;
+            font-size: 14px;
+            width: 250px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .close-search {
+            margin-left: 10px;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: color 0.2s ease;
+            padding: 4px;
+        }
+
+        .close-search:hover {
+            color: #e53e3e;
+        }
+
+        .result-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #ffffff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .result-table th,
+        .result-table td {
+            padding: 16px 20px;
+            text-align: left;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .result-table th {
+            background: linear-gradient(135deg, #f0f5ff 0%, #e6f0ff 100%);
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        .result-table tr {
+            transition: all 0.2s ease;
+        }
+
+        .result-table tbody tr:hover {
+            background-color: #f8fafc;
+            transform: scale(1.01);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .result-table td {
+            font-size: 14px;
+            color: var(--text-dark);
+        }
+
+        .result-table td a {
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .result-table td a:hover {
+            color: var(--primary-blue);
+            text-decoration: underline;
+        }
+
+        .result-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-passed {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .status-failed {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        .delete-btn {
+            color: #e53e3e;
+            cursor: pointer;
+            padding: 6px 12px;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .delete-btn:hover {
+            background-color: #fff5f5;
+            transform: scale(1.05);
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        /* Improved Violations modal */
+        .violation-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.75);
+            overflow: auto;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal-content {
+            background-color: #fefefe;
+            margin: 3% auto;
+            padding: 32px;
+            border-radius: 16px;
+            max-width: 900px;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e9ecef;
+        }
+        
+        .modal-title {
+            font-size: 1.75rem;
+            color: var(--primary-blue);
+            margin: 0;
+            font-weight: 700;
+        }
+        
+        .close-modal {
+            color: var(--text-light);
+            font-size: 32px;
+            font-weight: bold;
+            cursor: pointer;
+            padding: 0 12px;
+            transition: all 0.2s ease;
+            line-height: 1;
+        }
+        
+        .close-modal:hover {
+            color: #e53e3e;
+            transform: scale(1.1);
+        }
+        
+        .view-violations-btn {
+            background-color: var(--accent-blue);
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .view-violations-btn:hover {
+            background-color: #3182ce;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(66, 153, 225, 0.3);
+        }
+        
+        .no-violations {
+            color: #68d391;
+            font-style: italic;
+            font-weight: 600;
+        }
+        
+        .actions-cell {
+            white-space: nowrap;
+        }
+        
+        .export-pdf-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 14px;
+            background-color: #e53e3e;
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            gap: 6px;
+        }
+        
+        .export-pdf-btn:hover {
+            background-color: #c53030;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(229, 62, 62, 0.3);
+        }
+        
+        .flex {
+            display: flex;
+        }
+        
+        .items-center {
+            align-items: center;
+        }
+        
+        .space-x-2 > * + * {
+            margin-left: 0.5rem;
+        }
+
+        #answers-container {
+            display: none;
+            margin-top: 20px;
+        }
+
+        #answersFrame {
+            width: 100%;
+            height: calc(100vh - 120px);
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .back-btn {
+            display: none;
+            margin-bottom: 20px;
+            background-color: white;
+            border: 2px solid #e2e8f0;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            color: var(--text-dark);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-btn:hover {
+            background-color: #f7fafc;
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+            transform: translateX(-4px);
+        }
+
+        .violation-card {
+            border: 2px solid #fee;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            padding: 20px;
+            background: linear-gradient(135deg, #fff 0%, #fff5f5 100%);
+            transition: all 0.2s ease;
+        }
+
+        .violation-card:hover {
+            box-shadow: 0 4px 12px rgba(229, 62, 62, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .violation-header {
+            font-weight: 600;
+            color: #e53e3e;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.05rem;
+        }
+
+        .violation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+            font-size: 0.9em;
+            margin-top: 12px;
+        }
+
+        .violation-field {
+            background: white;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #fee;
+        }
+
+        .violation-label {
+            color: var(--text-light);
+            margin-bottom: 4px;
+            font-size: 0.85em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        .violation-value {
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        .violation-notes {
+            margin-top: 12px;
+            padding: 12px;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #e53e3e;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="sidebar">
+        <div class="navbar-brand">
+            <span></span><span></span>
+        </div>
+        
+        <div class="profile">
+            <a href="{{ url_for('teacher_edit_profile') }}">
+                {% if profile_image %}
+                    <img src="data:image/jpeg;base64,{{ profile_image }}" alt="Profile">
+                {% else %}
+                    <img src="https://via.placeholder.com/96" alt="Profile">
+                {% endif %}
+            </a>
+            <h3>{{ fullname }}</h3>
+        </div>
+
+        <div class="menu">
+            <a href="/teacher/trdash" class="menu-item">
+                <span class="icon"><i class="fas fa-tachometer-alt"></i></span>Dashboard
+            </a>
+            <a href="/teacher/tr_createxm" class="menu-item">
+                <span class="icon"><i class="fas fa-pencil-alt"></i></span>Create Exam
+            </a>
+            <a href="/teacher/tr_result" class="menu-item active">
+                <span class="icon"><i class="fas fa-chart-bar"></i></span>Results
+            </a>
+            <a href="{{ url_for('change1_password') }}" class="menu-item">
+                <span class="icon"><i class="fas fa-lock"></i></span>Password Change
+            </a>
+            <a href="/teacher/tr_complaint" class="menu-item">
+                <span class="icon"><i class="fas fa-comment-dots"></i></span>Support Center
+            </a>
+            <a href="/logout" class="menu-item">
+                <span class="icon"><i class="fas fa-sign-out-alt"></i></span>Logout
+            </a>
+        </div>
+    </div>
+
+    <div class="content">
+        <button id="backToResults" class="back-btn" type="button">
+            <i class="fas fa-arrow-left"></i> Back to Results
+        </button>
+        <div class="navbar">
+            <h2>Exam Results</h2>
+
+            <div class="search-container">
+                <i class="fas fa-search search-icon" id="search-icon"></i>
+                <div class="search-field" id="search-field">
+                    <input type="text" id="search-input" placeholder="Search by student or exam...">
+                    <i class="fas fa-times close-search" id="close-search"></i>
+                </div>
+            </div>
+        </div>
+
+        <table class="result-table">
+            <thead>
+                <tr>
+                    <th>Student Name</th>
+                    <th>Date</th>
+                    <th>Exam</th>
+                    <th>Score</th>
+                    <th>Status</th>
+                    <th>Violations</th>
+                </tr>
+            </thead>
+            <tbody id="result-body">
+                {% if results %}
+                    {% for result in results %}
+                    <tr class="result-row">
+                        <td><a href="#" onclick="openStudentAnswers('{{ result.answer_id }}'); return false;">{{ result.fullname }}</a></td>
+                        <td>{{ result.submitted_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td>{{ result.exam_title }}</td>
+                        <td><strong>{{ result.score }}</strong></td>
+                        <td>
+                            {% if result.status == 'passed' %}
+                                <span class="status-badge status-passed">{{ result.status }}</span>
+                            {% elif result.status == 'failed' %}
+                                <span class="status-badge status-failed">{{ result.status }}</span>
+                            {% else %}
+                                <span class="status-badge">{{ result.status }}</span>
+                            {% endif %}
+                        </td>
+                        <td class="actions-cell">
+                            <div class="flex items-center space-x-2">
+                                {% if result.violation_count and result.violation_count > 0 %}
+                                    <button class="view-violations-btn" 
+                                            onclick="showViolations('{{ result.answer_id }}', '{{ result.fullname }}')">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                        View ({{ result.violation_count }})
+                                    </button>
+                                {% else %}
+                                    <span class="no-violations">✓ None</span>
+                                {% endif %}
+                                <a href="{{ url_for('generate_exam_report', answer_id=result.answer_id) }}" 
+                                   class="export-pdf-btn" 
+                                   title="Export to PDF">
+                                    <i class="fas fa-file-pdf"></i> PDF
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="6" class="no-results">No results available.</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+
+        <div id="answers-container">
+            <iframe id="answersFrame" title="Student Answers"></iframe>
+        </div>
+    </div>
+
+    <div id="violationModal" class="violation-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Violation Details</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div id="violationsContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        const searchIcon = document.getElementById('search-icon');
+        const searchField = document.getElementById('search-field');
+        const searchInput = document.getElementById('search-input');
+        const closeSearch = document.getElementById('close-search');
+        const resultRows = document.querySelectorAll('.result-row');
+        const violationModal = document.getElementById('violationModal');
+        const closeModalBtn = document.querySelector('.close-modal');
+
+        searchIcon.addEventListener('click', () => {
+            searchField.style.display = 'flex';
+            searchInput.focus();
+        });
+
+        function openStudentAnswers(answerId) {
+            const resultsTable = document.querySelector('.result-table');
+            const answersContainer = document.getElementById('answers-container');
+            const frame = document.getElementById('answersFrame');
+            const backBtn = document.getElementById('backToResults');
+            const navbar = document.querySelector('.navbar');
+
+            frame.src = "{{ url_for('student_answers', answer_id=0) }}".replace('0', answerId);
+            resultsTable.style.display = 'none';
+            navbar.style.display = 'none';
+            answersContainer.style.display = 'block';
+            backBtn.style.display = 'inline-flex';
+        }
+
+        function closeStudentAnswers() {
+            const resultsTable = document.querySelector('.result-table');
+            const answersContainer = document.getElementById('answers-container');
+            const frame = document.getElementById('answersFrame');
+            const backBtn = document.getElementById('backToResults');
+            const navbar = document.querySelector('.navbar');
+
+            answersContainer.style.display = 'none';
+            frame.src = '';
+            resultsTable.style.display = 'table';
+            navbar.style.display = 'flex';
+            backBtn.style.display = 'none';
+        }
+
+        document.getElementById('backToResults').addEventListener('click', closeStudentAnswers);
+
+        closeSearch.addEventListener('click', () => {
+            searchField.style.display = 'none';
+            searchInput.value = '';
+            filterResults('');
+        });
+
+        searchInput.addEventListener('input', (e) => {
+            filterResults(e.target.value.toLowerCase());
+        });
+
+        function filterResults(searchTerm) {
+            let hasResults = false;
+            
+            resultRows.forEach(row => {
+                const studentName = row.querySelector('td:first-child a').textContent.toLowerCase();
+                const examName = row.querySelector('td:nth-child(3)').textContent.toLowerCase();
+                
+                if (studentName.includes(searchTerm) || examName.includes(searchTerm)) {
+                    row.style.display = '';
+                    hasResults = true;
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+            
+            const noResultsRow = document.querySelector('.no-results');
+            if (!hasResults && resultRows.length > 0) {
+                if (!noResultsRow) {
+                    const tbody = document.getElementById('result-body');
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = '<td colspan="6" class="no-results">No matching results found.</td>';
+                    tbody.appendChild(tr);
+                }
+            } else if (noResultsRow && searchTerm === '') {
+                noResultsRow.remove();
+            }
+        }
+
+        function showViolations(answerId, studentName) {
+            const container = document.getElementById('violationsContainer');
+            container.innerHTML = '<p style="text-align: center; padding: 30px; color: #718096;">Loading violations...</p>';
+            violationModal.style.display = 'block';
+            
+            fetch(`/api/violations/${answerId}`, {
+                credentials: 'same-origin',
+                headers: {'Accept': 'application/json'}
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (!data.success) {
+                    throw new Error(data.error || 'Invalid response from server');
+                }
+                
+                const violations = Array.isArray(data.violations) ? data.violations : [];
+                container.innerHTML = `
+                    <div style="margin-bottom: 24px;">
+                        <h4 style="margin: 0 0 12px 0; color: var(--primary-blue); font-size: 1.25rem;">
+                            <i class="fas fa-user-graduate" style="color: var(--accent-blue); margin-right: 8px;"></i>
+                            ${data.student_name || 'Student'} - ${data.exam_title || 'Exam'}
+                        </h4>
+                        <p style="color: #718096; margin: 0; font-size: 0.95rem;">
+                            <i class="fas fa-exclamation-circle" style="color: #e53e3e;"></i>
+                            Found ${violations.length} violation${violations.length !== 1 ? 's' : ''}
+                        </p>
+                    </div>
+                    
+                    ${violations.length > 0 ? 
+                        violations.map((violation, index) => `
+                            <div class="violation-card">
+                                <div class="violation-header">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    ${violation.violation_type || 'Unknown violation'}
+                                </div>
+                                <div class="violation-grid">
+                                    <div class="violation-field">
+                                        <div class="violation-label">Time</div>
+                                        <div class="violation-value">${violation.timestamp || 'N/A'}</div>
+                                    </div>
+                                    ${violation.face_count ? `
+                                        <div class="violation-field">
+                                            <div class="violation-label">Faces Detected</div>
+                                            <div class="violation-value">${violation.face_count}</div>
+                                        </div>
+                                    ` : ''}
+                                    ${violation.confidence ? `
+                                        <div class="violation-field">
+                                            <div class="violation-label">Confidence</div>
+                                            <div class="violation-value">${Math.round(violation.confidence * 100)}%</div>
+                                        </div>
+                                    ` : ''}
+                                </div>
+                                ${violation.notes ? `
+                                    <div class="violation-notes">
+                                        <div class="violation-label">Notes</div>
+                                        <div style="margin-top: 6px;">${violation.notes}</div>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        `).join('') : 
+                        `<div style="text-align: center; padding: 50px; background: linear-gradient(135deg, #f0fff4 0%, #c6f6d5 100%); border-radius: 12px;">
+                            <i class="fas fa-check-circle" style="font-size: 3em; color: #38a169;"></i>
+                            <h4 style="margin: 15px 0 5px 0; color: #2f855a;">No Violations Found</h4>
+                            <p style="color: #718096; margin: 0;">This student completed the exam without any violations.</p>
+                        </div>`
+                    }
+                `;
+            })
+            .catch(error => {
+                console.error('Error loading violations:', error);
+                container.innerHTML = `
+                    <div style="padding: 24px; background-color: #fff5f5; color: #c53030; border-radius: 12px; border-left: 4px solid #e53e3e;">
+                        <h4 style="margin-top: 0; display: flex; align-items: center; gap: 8px;">
+                            <i class="fas fa-exclamation-triangle"></i> Error Loading Violations
+                        </h4>
+                        <div style="margin-bottom: 16px;">${error.message}</div>
+                        <button onclick="showViolations('${answerId}', '${studentName}')" 
+                                style="padding: 10px 20px; background: var(--accent-blue); color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; transition: all 0.2s;">
+                            <i class="fas fa-redo"></i> Retry
+                        </button>
+                    </div>
+                `;
+            });
+        }
+
+        closeModalBtn.onclick = () => violationModal.style.display = 'none';
+        window.onclick = function(event) {
+            if (event.target === violationModal) {
+                violationModal.style.display = 'none';
+            }
+        }
+
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                if(this.href.includes('logout')) {
+                    e.preventDefault();
+                    if(confirm('Are you sure you want to logout?')) {
+                        window.location.href = this.href;
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

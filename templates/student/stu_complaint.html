@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Complaints | OnlineEx</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #1a365d;
+            --accent-blue: #4299e1;
+            --light-bg: #f8fafc;
+            --text-dark: #2d3748;
+            --text-light: #718096;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12);
+            --white-gray: #fff;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light-bg);
+        }
+
+        .sidebar {
+            width: 280px;
+            background-color: #075dbe;
+            height: 100vh;
+            position: fixed;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #e2e8f0;
+            padding-top: 30px;
+        }
+
+        .navbar-brand {
+            font-size: 1.75rem;
+            font-weight: 700;
+            padding: 0 24px;
+            margin-bottom: 40px;
+        }
+
+        .navbar-brand span:first-child {
+            color: var(--primary-blue);
+        }
+
+        .navbar-brand span:last-child {
+            color: var(--accent-blue);
+        }
+
+        .profile {
+            text-align: center;
+            margin-bottom: 32px;
+            padding: 0 20px;
+        }
+
+        .profile img {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #e2e8f0;
+            transition: transform 0.2s ease;
+        }
+
+        .profile h3 {
+            margin: 16px 0 0;
+            font-size: 1.25rem;
+            color: var(--white-gray);
+            font-weight: 600;
+        }
+
+        .menu {
+            padding: 0 16px;
+        }
+
+        .menu-item {
+            padding: 14px 20px;
+            font-size: 15px;
+            color: var(--white-gray);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            border-radius: 8px;
+            margin: 4px 0;
+            transition: all 0.2s ease;
+        }
+
+        .menu-item:hover,
+        .menu-item.active {
+            background-color: #ebf8ff;
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+
+        .menu-item .icon {
+            font-size: 1.1rem;
+            margin-right: 12px;
+            width: 24px;
+        }
+
+        .content {
+            margin-left: 280px;
+            padding: 32px 40px;
+            max-width: 1200px;
+        }
+
+        .page-header {
+            margin-bottom: 32px;
+            padding: 20px 28px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .page-header h1 {
+            margin: 0;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .page-header h1 i {
+            color: var(--accent-blue);
+        }
+
+        .complaint-section {
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #e9ecef;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            padding: 32px;
+            margin-bottom: 28px;
+        }
+
+        .complaint-section h2 {
+            margin: 0 0 24px;
+            font-size: 1.375rem;
+            color: var(--primary-blue);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .complaint-section h2 i {
+            color: var(--accent-blue);
+        }
+
+        .complaint-form textarea {
+            width: 100%;
+            padding: 16px 18px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            resize: vertical;
+            min-height: 140px;
+            font-size: 15px;
+            transition: all 0.2s ease;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+        }
+
+        .complaint-form textarea:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 4px rgba(66, 153, 225, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .complaint-form button {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--accent-blue) 100%);
+            color: white;
+            padding: 13px 32px;
+            border: none;
+            border-radius: 8px;
+            margin-top: 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 600;
+            font-size: 15px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .complaint-form button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(66, 153, 225, 0.4);
+        }
+
+        .complaint-form button:active {
+            transform: translateY(0);
+        }
+
+        .complaint-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+            transition: all 0.2s ease;
+        }
+
+        .complaint-card:hover {
+            border-color: var(--accent-blue);
+            box-shadow: 0 4px 12px rgba(66, 153, 225, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .complaint-meta {
+            font-size: 0.875rem;
+            color: #718096;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .complaint-date {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .complaint-date i {
+            color: var(--accent-blue);
+        }
+
+        .complaint-text {
+            color: var(--text-dark);
+            line-height: 1.7;
+            margin-bottom: 20px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            word-break: break-word;
+            font-size: 15px;
+            padding: 16px;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-blue);
+        }
+
+        .reply-badge {
+            background: linear-gradient(135deg, #ebf8ff 0%, #e6f2ff 100%);
+            color: var(--primary-blue);
+            padding: 16px 18px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            white-space: normal;
+            width: 100%;
+            word-break: break-word;
+            border: 2px solid #bee3f8;
+            line-height: 1.6;
+        }
+
+        .reply-badge i {
+            color: var(--accent-blue);
+            font-size: 1.1rem;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .reply-content {
+            flex: 1;
+        }
+
+        .reply-label {
+            font-weight: 700;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.75rem;
+        }
+
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-pending i {
+            color: #856404;
+        }
+
+        .status-resolved {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-resolved i {
+            color: #155724;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #718096;
+        }
+
+        .empty-state i {
+            color: #cbd5e0;
+            margin-bottom: 16px;
+        }
+
+        .empty-state p {
+            margin: 0;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .char-counter {
+            text-align: right;
+            font-size: 0.85rem;
+            color: #718096;
+            margin-top: 8px;
+        }
+
+        .logout-warning {
+            color: #e53e3e;
+            font-size: 11px;
+            margin-left: 8px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="sidebar">
+        <div class="navbar-brand">
+            <span></span><span></span>
+        </div>
+        
+        <div class="profile">
+            <a href="{{ url_for('edit_profile') }}">
+                <img src="data:image/jpeg;base64,{{ profile_image }}" alt="Profile Picture">
+            </a>
+            <h3>{{ fullname }}</h3>
+        </div>
+
+        <div class="menu">
+            <a href="{{ url_for('studash') }}" class="menu-item">
+                <span class="icon"><i class="fas fa-tachometer-alt"></i></span>Dashboard
+            </a>
+            <a href="{{ url_for('stu_result') }}" class="menu-item">
+                <span class="icon"><i class="fas fa-chart-bar"></i></span>Results
+            </a>
+            <a href="{{ url_for('change_password') }}" class="menu-item">
+                <span class="icon"><i class="fas fa-lock"></i></span>Password Change
+            </a>
+            <a href="{{ url_for('stu_complaint') }}" class="menu-item active">
+                <span class="icon"><i class="fas fa-comment-dots"></i></span>Support Center
+            </a>
+            <a href="{{ url_for('logout') }}" class="menu-item">
+                <span class="icon"><i class="fas fa-sign-out-alt"></i></span>Logout
+                <span class="logout-warning">(Confirm before exiting)</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="content">
+        <div class="page-header">
+            <h1><i class="fas fa-headset"></i> Support Center</h1>
+        </div>
+        
+        <div class="complaint-section">
+            <h2><i class="fas fa-edit"></i> Submit New Query</h2>
+            <form class="complaint-form" action="/submit_complaint" method="POST">
+                <textarea 
+                    name="complaint_text" 
+                    placeholder="Describe your issue in detail..."
+                    required
+                    maxlength="1000"
+                    id="complaint-textarea"
+                ></textarea>
+                <div class="char-counter">
+                    <span id="char-count">0</span> / 1000 characters
+                </div>
+                <input type="hidden" name="user_id" value="{{ session.get('user_id') }}">
+                <button type="submit">
+                    <i class="fas fa-paper-plane"></i> Submit Query
+                </button>
+            </form>
+        </div>
+
+        <div class="complaint-section">
+            <h2><i class="fas fa-history"></i> Previous Inquiries</h2>
+            
+            {% if complaints %}
+                {% for complaint in complaints %}
+                <div class="complaint-card">
+                    <div class="complaint-meta">
+                        <span class="complaint-date">
+                            <i class="far fa-calendar-alt"></i>
+                            Submitted on {{ complaint['submission_date'] }}
+                        </span>
+                        <span class="status-indicator status-{{ complaint['status'].lower() }}">
+                            <i class="fas fa-{{ 'check-circle' if complaint['status'].lower() == 'resolved' else 'clock' }}"></i>
+                            {{ complaint['status']|capitalize }}
+                        </span>
+                    </div>
+                    <div class="complaint-text">{{ complaint['complaint_text'] }}</div>
+                    
+                    {% if complaint['reply_text'] %}
+                        <div class="reply-badge">
+                            <i class="fas fa-reply"></i>
+                            <div class="reply-content">
+                                <div class="reply-label">Official Response</div>
+                                <div>{{ complaint['reply_text'] }}</div>
+                            </div>
+                        </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-state">
+                    <i class="fas fa-inbox fa-3x"></i>
+                    <p>No support requests found</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        // Character counter
+        const textarea = document.getElementById('complaint-textarea');
+        const charCount = document.getElementById('char-count');
+        
+        if (textarea && charCount) {
+            textarea.addEventListener('input', function() {
+                charCount.textContent = this.value.length;
+            });
+        }
+
+        // Logout confirmation
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                if(this.href.includes('logout')) {
+                    e.preventDefault();
+                    if(confirm('Are you sure you want to logout?')) {
+                        window.location.href = this.href;
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

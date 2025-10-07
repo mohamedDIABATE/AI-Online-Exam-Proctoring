@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Exam - {{ exam_title }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #1a365d;
+            --secondary-blue: #075dbe;
+            --accent-blue: #4299e1;
+            --light-bg: #f8fafc;
+            --text-dark: #2d3748;
+            --text-light: #718096;
+            --white-gray: #fff;
+        }
+        
+        body { 
+            margin: 0; 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--light-bg); 
+        }
+        
+        .sidebar { 
+            width: 280px; 
+            background-color: var(--secondary-blue); 
+            height: 100vh; 
+            position: fixed; 
+            display: flex; 
+            flex-direction: column; 
+            border-right: 1px solid #e2e8f0; 
+            padding-top: 30px; 
+        }
+        
+        .navbar-brand { 
+            font-size: 1.75rem; 
+            font-weight: 700; 
+            padding: 0 24px; 
+            margin-bottom: 40px; 
+        }
+        
+        .profile { 
+            text-align: center; 
+            margin-bottom: 32px; 
+            padding: 0 20px; 
+        }
+        
+        .profile img { 
+            width: 96px; 
+            height: 96px; 
+            border-radius: 50%; 
+            object-fit: cover; 
+            border: 3px solid #e2e8f0; 
+            transition: transform 0.2s ease;
+        }
+        
+        .profile img:hover {
+            transform: scale(1.05);
+        }
+        
+        .profile h3 { 
+            margin: 16px 0 0; 
+            font-size: 1.25rem; 
+            color: var(--white-gray); 
+            font-weight: 600; 
+        }
+        
+        .menu { 
+            padding: 0 16px; 
+        }
+        
+        .menu-item { 
+            padding: 14px 20px; 
+            font-size: 15px; 
+            color: var(--white-gray); 
+            text-decoration: none; 
+            display: flex; 
+            align-items: center; 
+            border-radius: 8px; 
+            margin: 4px 0; 
+            transition: all 0.2s ease; 
+        }
+        
+        .menu-item:hover, .menu-item.active { 
+            background-color: #ebf8ff; 
+            color: var(--primary-blue); 
+            font-weight: 600; 
+        }
+        
+        .menu-item .icon { 
+            font-size: 1.1rem; 
+            margin-right: 12px; 
+            width: 24px; 
+        }
+
+        .content { 
+            margin-left: 280px; 
+            padding: 32px 40px; 
+            max-width: 1000px; 
+        }
+        
+        .navbar { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 28px; 
+            padding: 20px 28px; 
+            background: white; 
+            border-radius: 12px; 
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06); 
+        }
+        
+        .navbar h2 { 
+            margin: 0; 
+            font-size: 1.75rem; 
+            font-weight: 700; 
+            color: var(--primary-blue); 
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar h2 i {
+            color: var(--accent-blue);
+        }
+
+        .navbar-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .form-section { 
+            background-color: #ffffff; 
+            border-radius: 16px; 
+            padding: 32px; 
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); 
+            border: 2px solid #e9ecef; 
+        }
+        
+        .form-section h3 { 
+            font-size: 1.375rem; 
+            margin-bottom: 24px; 
+            color: var(--primary-blue); 
+            border-bottom: 2px solid #e9ecef; 
+            padding-bottom: 14px; 
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-section h3 i {
+            color: var(--accent-blue);
+        }
+        
+        .form-section label { 
+            display: block; 
+            font-size: 0.95rem; 
+            margin: 12px 0 8px; 
+            color: var(--text-dark); 
+            font-weight: 600; 
+        }
+        
+        .form-section input, 
+        .form-section textarea, 
+        .form-section select { 
+            width: 100%; 
+            padding: 13px 16px; 
+            border: 2px solid #e2e8f0; 
+            border-radius: 10px; 
+            font-size: 15px; 
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s ease;
+        }
+
+        .form-section input:focus,
+        .form-section textarea:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 4px rgba(66, 153, 225, 0.1);
+            transform: translateY(-1px);
+        }
+        
+        .form-footer { 
+            display: flex; 
+            gap: 12px; 
+            justify-content: flex-end; 
+            margin-top: 28px; 
+            padding-top: 24px;
+            border-top: 2px solid #e9ecef;
+        }
+        
+        .btn { 
+            padding: 12px 24px; 
+            border: none; 
+            border-radius: 10px; 
+            color: white; 
+            cursor: pointer; 
+            font-weight: 600; 
+            font-size: 14px;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-primary { 
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%); 
+            box-shadow: 0 4px 12px rgba(7, 93, 190, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(7, 93, 190, 0.4);
+        }
+        
+        .btn-secondary { 
+            background: linear-gradient(135deg, var(--accent-blue) 0%, #63b3ed 100%); 
+            box-shadow: 0 4px 12px rgba(66, 153, 225, 0.3);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(66, 153, 225, 0.4);
+        }
+        
+        .btn-danger { 
+            background: linear-gradient(135deg, #e53e3e 0%, #c53030 100%); 
+            box-shadow: 0 4px 12px rgba(229, 62, 62, 0.3);
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(229, 62, 62, 0.4);
+        }
+
+        .question-block { 
+            background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%); 
+            border: 2px solid #e9ecef; 
+            border-radius: 12px; 
+            padding: 24px; 
+            margin-bottom: 20px; 
+            position: relative; 
+            transition: all 0.2s ease;
+        }
+
+        .question-block:hover {
+            border-color: var(--accent-blue);
+            box-shadow: 0 4px 12px rgba(66, 153, 225, 0.15);
+        }
+        
+        .question-number { 
+            font-weight: 700; 
+            color: var(--primary-blue); 
+            margin-bottom: 12px; 
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .question-number::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: var(--accent-blue);
+            border-radius: 2px;
+        }
+        
+        .preview-image { 
+            max-width: 150px; 
+            max-height: 150px; 
+            display: block; 
+            margin-top: 12px; 
+            border-radius: 8px; 
+            border: 2px solid #e2e8f0; 
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .delete-label { 
+            color: #e53e3e; 
+            font-weight: 600; 
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 16px;
+            padding: 10px;
+            background: #fff5f5;
+            border-radius: 8px;
+            border: 2px solid #fed7d7;
+        }
+
+        .delete-label input[type="checkbox"] {
+            width: auto;
+        }
+        
+        textarea { 
+            resize: vertical; 
+            min-height: 100px; 
+            line-height: 1.6;
+        }
+
+        .upload-icon-label {
+            cursor: pointer;
+            position: absolute;
+            right: 16px;
+            bottom: 16px;
+            background: white;
+            border-radius: 8px;
+            padding: 8px 12px;
+            transition: all 0.2s ease;
+            border: 2px solid #e2e8f0;
+        }
+
+        .upload-icon-label:hover {
+            background: var(--accent-blue);
+            border-color: var(--accent-blue);
+        }
+
+        .upload-icon-label:hover i {
+            color: white;
+        }
+
+        .upload-icon-label i {
+            font-size: 18px;
+            color: var(--text-dark);
+            transition: color 0.2s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="navbar-brand"><span></span><span></span></div>
+        <div class="profile">
+            <a href="{{ url_for('teacher_edit_profile') }}">
+                {% if profile_image %}
+                    <img src="data:image/jpeg;base64,{{ profile_image }}" alt="Profile">
+                {% else %}
+                    <img src="https://via.placeholder.com/96" alt="Profile">
+                {% endif %}
+            </a>
+            <h3>{{ fullname }}</h3>
+        </div>
+        <div class="menu">
+            <a href="/teacher/trdash" class="menu-item"><span class="icon"><i class="fas fa-tachometer-alt"></i></span>Dashboard</a>
+            <a href="/teacher/tr_result" class="menu-item"><span class="icon"><i class="fas fa-chart-bar"></i></span>Results</a>
+        </div>
+    </div>
+
+    <div class="content">
+        <div class="navbar">
+            <h2><i class="fas fa-edit"></i> Edit Exam: {{ exam_title }}</h2>
+            <div class="navbar-actions">
+                <button type="button" class="btn btn-secondary" onclick="regenerateLink('{{ exam_id }}')">
+                    <i class="fas fa-link"></i> Regenerate Link
+                </button>
+                <a href="/teacher/show/{{ exam_id }}" class="btn btn-primary" style="text-decoration:none;">
+                    <i class="fas fa-eye"></i> Preview
+                </a>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <form id="edit-exam-form" action="{{ url_for('edit_exam', exam_id=exam_id) }}" method="post" enctype="multipart/form-data">
+                <h3><i class="fas fa-calendar-alt"></i> Schedule</h3>
+                <label>Exam Date
+                    <input type="date" name="exam-date" value="{{ exam_date }}">
+                </label>
+                <label>Exam Time
+                    <input type="time" name="exam-time" value="{{ exam_time }}">
+                </label>
+                <label>Duration (minutes)
+                    <input type="number" name="exam-duration" value="{{ exam_duration or '' }}" min="1">
+                </label>
+                <label>Rules
+                    <textarea name="exam-rules" rows="3">{{ exam_rules or '' }}</textarea>
+                </label>
+                
+                <h3><i class="fas fa-question-circle"></i> Questions ({{ exam_type|capitalize }})</h3>
+                <input type="hidden" name="exam-type" value="{{ exam_type }}">
+
+                {% if exam_type == 'objective' %}
+                    <div id="objective-fields">
+                        {% for q in questions %}
+                            <div class="question-block" data-index="{{ loop.index }}">
+                                <div class="question-number">Question {{ loop.index }}</div>
+                                <input type="hidden" name="question_id_obj[]" value="{{ q.question_id }}">
+                                <div style="position: relative;">
+                                    <label>Question Text</label>
+                                    <textarea name="questions[]" rows="4" placeholder="Enter question text here">{{ q.question_text }}</textarea>
+                                    <label for="upload-image-obj-{{ loop.index }}" class="upload-icon-label">
+                                        <i class="fas fa-upload"></i>
+                                    </label>
+                                    <input type="file" name="upload-image-obj-{{ loop.index }}" id="upload-image-obj-{{ loop.index }}" accept="image/*" style="display:none;">
+                                    {% if q.question_image %}
+                                        <img class="preview-image" src="data:image/jpeg;base64,{{ q.question_image }}" alt="Question image">
+                                    {% endif %}
+                                </div>
+                                <label>Marks
+                                    <input type="number" name="obj-marks[]" value="{{ q.marks }}" min="0">
+                                </label>
+                                <label>Options (one per line)
+                                    <textarea name="options[]" rows="3">{{ q.options or '' }}</textarea>
+                                </label>
+                                <label class="delete-label">
+                                    <input type="checkbox" name="delete_ids_obj[]" value="{{ q.question_id }}"> 
+                                    <i class="fas fa-trash-alt"></i> Delete this question
+                                </label>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% elif exam_type == 'subjective' %}
+                    <div id="subjective-fields">
+                        {% for q in questions %}
+                            <div class="question-block" data-index="{{ loop.index }}">
+                                <div class="question-number">Question {{ loop.index }}</div>
+                                <input type="hidden" name="question_id_subj[]" value="{{ q.question_id }}">
+                                <div style="position: relative;">
+                                    <label>Question Text</label>
+                                    <textarea name="subj-questions[]" rows="4" placeholder="Enter question text here">{{ q.question_text }}</textarea>
+                                    <label for="upload-image-subj-{{ loop.index }}" class="upload-icon-label">
+                                        <i class="fas fa-upload"></i>
+                                    </label>
+                                    <input type="file" name="upload-image-subj-{{ loop.index }}" id="upload-image-subj-{{ loop.index }}" accept="image/*" style="display:none;">
+                                    {% if q.question_image %}
+                                        <img class="preview-image" src="data:image/jpeg;base64,{{ q.question_image }}" alt="Question image">
+                                    {% endif %}
+                                </div>
+                                <label>Marks
+                                    <input type="number" name="subj-marks[]" value="{{ q.marks }}" min="0">
+                                </label>
+                                <label class="delete-label">
+                                    <input type="checkbox" name="delete_ids_subj[]" value="{{ q.question_id }}"> 
+                                    <i class="fas fa-trash-alt"></i> Delete this question
+                                </label>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <div class="form-footer">
+                    <button type="button" class="btn btn-secondary" id="add-question">
+                        <i class="fas fa-plus"></i> Add Question
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Save Changes
+                    </button>
+                    <a href="/teacher/trdash" class="btn btn-danger" style="text-decoration:none;">
+                        <i class="fas fa-times"></i> Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const examType = '{{ exam_type }}';
+        const addBtn = document.getElementById('add-question');
+        addBtn && addBtn.addEventListener('click', () => {
+            const containerId = examType === 'objective' ? 'objective-fields' : 'subjective-fields';
+            const container = document.getElementById(containerId);
+            const currentBlocks = container.querySelectorAll('.question-block');
+            const newIndex = currentBlocks.length + 1;
+
+            const div = document.createElement('div');
+            div.className = 'question-block';
+            div.setAttribute('data-index', String(newIndex));
+
+            if (examType === 'objective') {
+                div.innerHTML = `
+                    <div class="question-number">Question ${newIndex}</div>
+                    <input type="hidden" name="question_id_obj[]" value="">
+                    <div style="position: relative;">
+                        <label>Question Text</label>
+                        <textarea name="questions[]" rows="4" placeholder="Enter question text here"></textarea>
+                        <label for="upload-image-obj-${newIndex}" class="upload-icon-label">
+                            <i class="fas fa-upload"></i>
+                        </label>
+                        <input type="file" name="upload-image-obj-${newIndex}" id="upload-image-obj-${newIndex}" accept="image/*" style="display:none;">
+                    </div>
+                    <label>Marks
+                        <input type="number" name="obj-marks[]" value="0" min="0">
+                    </label>
+                    <label>Options (one per line)
+                        <textarea name="options[]" rows="3"></textarea>
+                    </label>
+                `;
+            } else {
+                div.innerHTML = `
+                    <div class="question-number">Question ${newIndex}</div>
+                    <input type="hidden" name="question_id_subj[]" value="">
+                    <div style="position: relative;">
+                        <label>Question Text</label>
+                        <textarea name="subj-questions[]" rows="4" placeholder="Enter question text here"></textarea>
+                        <label for="upload-image-subj-${newIndex}" class="upload-icon-label">
+                            <i class="fas fa-upload"></i>
+                        </label>
+                        <input type="file" name="upload-image-subj-${newIndex}" id="upload-image-subj-${newIndex}" accept="image/*" style="display:none;">
+                    </div>
+                    <label>Marks
+                        <input type="number" name="subj-marks[]" value="0" min="0">
+                    </label>
+                `;
+            }
+
+            container.appendChild(div);
+        });
+
+        function regenerateLink(examId) {
+            if (!confirm('Regenerate the exam link? Existing link will be invalid.')) return;
+            fetch(`/teacher/regenerate_link/${examId}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'same-origin'
+            })
+            .then(async (response) => {
+                const text = await response.text();
+                let data;
+                try { data = JSON.parse(text); } catch (_) {
+                    const msg = text && text.trim().length ? text.trim() : `HTTP ${response.status}`;
+                    throw new Error(msg);
+                }
+                if (!response.ok) {
+                    throw new Error(data?.error || `HTTP ${response.status}`);
+                }
+                return data;
+            })
+            .then((data) => {
+                if (data.success && data.exam_link) {
+                    window.location.href = `/exam_link/${data.exam_link}`;
+                } else {
+                    alert('Failed to regenerate link: ' + (data.error || 'Unknown error'));
+                }
+            })
+            .catch(err => alert('Failed to regenerate link: ' + (err && err.message ? err.message : 'Network error')));
+        }
+
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                if (this.href.includes('logout')) {
+                    e.preventDefault();
+                    if (confirm('Are you sure you want to logout?')) {
+                        window.location.href = this.href;
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
